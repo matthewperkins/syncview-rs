@@ -30,9 +30,9 @@ the current view).*
      cd ~/Downloads && curl -L -O https://github.com/matthewperkins/syncview-rs/releases/latest/download/syncview-macos-arm64.zip \
        && unzip -o syncview-macos-arm64.zip && mv syncview.app /Applications/
      ```
-   - **Windows (x64):** unzip `syncview-windows-x64.zip` from the
-     [latest release](https://github.com/matthewperkins/syncview-rs/releases/latest) and run `syncview.exe`
-     (first time: *More info* → *Run anyway*).
+   - **Windows (x64):** run `syncview-windows-x64-setup.exe` from the
+     [latest release](https://github.com/matthewperkins/syncview-rs/releases/latest) (*More info* →
+     *Run anyway* if Windows warns), then start syncview from the Start menu.
    - **Linux:** `cargo install --git https://github.com/matthewperkins/syncview-rs --features static-ffmpeg`,
      then `syncview --install-desktop` (details in [Install](#install)).
 2. **Open a session:** drag its folder (recording, videos and preset JSON together) onto the window,
@@ -89,11 +89,14 @@ macOS refuses the first launch: clear the flag once with
 `xattr -dr com.apple.quarantine /Applications/syncview.app`, or use System Settings → Privacy &
 Security → Open Anyway.
 
-**Prebuilt (Windows, x64).** Download `syncview-windows-x64.zip` from the
-[latest release](https://github.com/matthewperkins/syncview-rs/releases/latest), unzip it and
-double-click `syncview.exe` (right-click → *Pin to Start* to keep it in the Start menu), or run it
-from PowerShell (`.\syncview.exe --demo`). The build is not code-signed, so the first time Windows
-shows "Windows protected your PC": click *More info* → *Run anyway*. Linux and Intel Macs build
+**Prebuilt (Windows, x64).** Download `syncview-windows-x64-setup.exe` from the
+[latest release](https://github.com/matthewperkins/syncview-rs/releases/latest) and run it. It
+installs for your user only (no administrator needed) into `%LOCALAPPDATA%\Programs\syncview`, adds
+*syncview* and *syncview demo* to the Start menu (and a desktop icon if you tick it), and can be
+removed from Settings → Apps; running a newer setup updates it in place. The build is not
+code-signed, so Windows shows "Windows protected your PC": click *More info* → *Run anyway*.
+Prefer no installer? `syncview-windows-x64.zip` holds the same `syncview.exe`: unzip it anywhere and
+double-click it, or run it from PowerShell (`.\syncview.exe --demo`). Linux and Intel Macs build
 from source as below.
 
 Both prebuilt binaries are built by GitHub Actions from the tagged commit
