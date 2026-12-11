@@ -22,22 +22,20 @@ the current view).*
 - **Clip export:** video with the traces scrolling underneath, as MP4.
 - macOS, Windows and Linux; MIT-licensed (`LICENSE`).
 
-## Quick start
+## Install
 
-1. **Install**
-   - **macOS (Apple silicon):** in Terminal,
-     ```bash
-     cd ~/Downloads && curl -L -O https://github.com/matthewperkins/syncview-rs/releases/latest/download/syncview-macos-arm64.zip \
-       && unzip -o syncview-macos-arm64.zip && mv syncview.app /Applications/
-     ```
-   - **Windows (x64):** run `syncview-windows-x64-setup.exe` from the
-     [latest release](https://github.com/matthewperkins/syncview-rs/releases/latest) (*More info* →
-     *Run anyway* if Windows warns), then start syncview from the Start menu.
-   - **Linux:** `cargo install --git https://github.com/matthewperkins/syncview-rs --features static-ffmpeg`,
-     then `syncview --install-desktop` (details in [Install](#install)).
-2. **Open a session:** drag its folder (recording, videos and preset JSON together) onto the window,
-   or run `syncview /path/to/session`.
-3. **No data at hand?** Click **Try the demo** on the start page.
+[Latest release](https://github.com/matthewperkins/syncview-rs/releases/latest):
+
+- **Windows:** run [`syncview-windows-x64-setup.exe`](https://github.com/matthewperkins/syncview-rs/releases/latest/download/syncview-windows-x64-setup.exe).
+  If Windows warns: *More info* → *Run anyway*.
+- **macOS (Apple silicon):** in Terminal,
+  ```bash
+  cd ~/Downloads && curl -L -O https://github.com/matthewperkins/syncview-rs/releases/latest/download/syncview-macos-arm64.zip \
+    && unzip -o syncview-macos-arm64.zip && mv syncview.app /Applications/
+  ```
+- **Linux, Intel Macs:** build from source; see [docs/building.md](docs/building.md).
+
+Then: drag a session folder (recording + videos) onto the window, or click **Try the demo**.
 
 ## Cheat sheet
 
@@ -58,80 +56,10 @@ the current view).*
 
 ## Contents
 
-[Install](#install) · [Try it without a rig](#try-it-without-a-rig) · [Opening recordings](#opening-recordings) ·
+[Try it without a rig](#try-it-without-a-rig) · [Opening recordings](#opening-recordings) ·
 [The viewer](#the-viewer) · [Annotating events](#annotating-events) ·
 [Portable sessions](#portable-sessions-annotate-away-from-the-recording) · [Sorted spikes](#sorted-spikes) · [Export a clip](#export-a-clip) ·
 [How it draws](#how-it-draws) · [Checked](#checked) · [About](#about)
-
-## Install
-
-**Prebuilt (macOS, Apple silicon).** In Terminal:
-
-```bash
-cd ~/Downloads
-curl -L -O https://github.com/matthewperkins/syncview-rs/releases/latest/download/syncview-macos-arm64.zip
-unzip -o syncview-macos-arm64.zip
-mv syncview.app /Applications/
-```
-
-Then open syncview from Launchpad, Spotlight or the Applications folder (drag it to the Dock to keep
-it there). The command-line program is inside the app; to type `syncview` in Terminal, link it
-onto your PATH once:
-
-```bash
-sudo mkdir -p /usr/local/bin && sudo ln -sf /Applications/syncview.app/Contents/MacOS/syncview /usr/local/bin/syncview
-syncview --demo
-```
-
-The app is not signed with an Apple Developer ID. A file downloaded with `curl` isn't marked as
-quarantined, so macOS opens it straight away. If you download the zip with a browser instead,
-macOS refuses the first launch: clear the flag once with
-`xattr -dr com.apple.quarantine /Applications/syncview.app`, or use System Settings → Privacy &
-Security → Open Anyway.
-
-**Prebuilt (Windows, x64).** Download `syncview-windows-x64-setup.exe` from the
-[latest release](https://github.com/matthewperkins/syncview-rs/releases/latest) and run it. It
-installs for your user only (no administrator needed) into `%LOCALAPPDATA%\Programs\syncview`, adds
-*syncview* and *syncview demo* to the Start menu (and a desktop icon if you tick it), and can be
-removed from Settings → Apps; running a newer setup updates it in place. The build is not
-code-signed, so Windows shows "Windows protected your PC": click *More info* → *Run anyway*.
-Prefer no installer? `syncview-windows-x64.zip` holds the same `syncview.exe`: unzip it anywhere and
-double-click it, or run it from PowerShell (`.\syncview.exe --demo`). Linux and Intel Macs build
-from source as below.
-
-Both prebuilt binaries are built by GitHub Actions from the tagged commit
-(`.github/workflows/release.yml`).
-
-**From source.** You need Rust (1.89 or newer) and a C compiler. The `static-ffmpeg` option compiles
-FFmpeg into syncview, so nothing else is needed and the program keeps working when system packages
-change.
-
-```bash
-# macOS (once): Apple's compiler tools and Rust
-xcode-select --install
-brew install rust            # or https://rustup.rs
-
-# then
-cargo install --git https://github.com/matthewperkins/syncview-rs --features static-ffmpeg
-```
-
-That builds and installs the `syncview` command into `~/.cargo/bin` (add it to your PATH if your
-shell doesn't find it). The first build takes about 5–10 minutes, most of it compiling FFmpeg. To
-update, run the same command again.
-
-On a Mac, `syncview --install-app` then puts that build into `/Applications/syncview.app` (or
-`~/Applications` if `/Applications` isn't writable), with its icon and an ad-hoc signature, as the
-release zip has it, so Spotlight and the Dock start it. Run it again after each update: the app
-carries its own copy of the program, so updating the command alone leaves the app behind.
-
-On Linux the same command works; x86-64 also needs `nasm` (e.g. `sudo pacman -S nasm`). Then
-`syncview --install-desktop` adds it to your application launcher, with its icon (it writes
-`~/.local/share/applications/syncview.desktop`; run it again if the program moves).
-
-**Building against the system's FFmpeg instead** (faster first build, but it has to be rebuilt
-whenever the system's FFmpeg changes major version): install FFmpeg's libraries and `pkgconf`
-(`brew install ffmpeg pkgconf`, or `sudo pacman -S ffmpeg`) and leave out `--features static-ffmpeg`.
-From a checkout: `cargo build --release` gives `target/release/syncview`.
 
 ## Try it without a rig
 
